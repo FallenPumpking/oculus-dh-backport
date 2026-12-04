@@ -11,7 +11,7 @@ logoFile="oculus-logo.png"
 authors="coderbot, IMS212, Justsnoopy30, FoundationGames"
 credits="Project initiated and maintained by Fallen PumpKing. Backport direction and testing by Fallen PumpKing, with development assistance from OpenAI Codex. Oculus by Asek3; 1.19.2 base by Teqed; DH3 bridge by fangyu-mc. See BACKPORT-NOTES.txt for local modifications."
 description='''
-Experimental local backport for Minecraft 1.18.2, Forge and Distant Horizons 3.3.3.
+Experimental backport for Minecraft 1.18.2, Forge and Distant Horizons 3.3.3 / 3.4.0.
 Based on Iris/Oculus and the fangyu-mc DH3 bridge. Not an official upstream release.
 Project initiated and maintained by Fallen PumpKing.
 Backport direction and testing by Fallen PumpKing, with development assistance from OpenAI Codex.
@@ -34,7 +34,7 @@ side="BOTH"
 [[dependencies.oculus]]
 modId="distanthorizons"
 mandatory=false
-versionRange="[3.3.3]"
+versionRange="[3.3.3],[3.4.0]"
 ordering="BEFORE"
 side="CLIENT"
 

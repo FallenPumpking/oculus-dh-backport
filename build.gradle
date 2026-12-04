@@ -110,3 +110,11 @@ tasks.register('dependencyMetadataCheck', JavaExec) {
          project.minecraft_version, project.forge_version
 }
 tasks.named('check') { dependsOn tasks.named('dependencyMetadataCheck') }
+
+tasks.register('dhMixinContractCheck', JavaExec) {
+    dependsOn tasks.named('projectionTestClasses')
+    classpath = sourceSets.projectionTest.runtimeClasspath
+    mainClass = 'net.coderbot.iris.compat.dh.DhMixinContractCheck'
+    args projectDir.absolutePath
+}
+tasks.named('check') { dependsOn tasks.named('dhMixinContractCheck') }

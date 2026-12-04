@@ -29,6 +29,34 @@ Prefer before/after screenshots at the same camera position and settings.
 | At least one hour of normal gameplay | Pending |
 | Compare frame times, memory and chunk-generation load | Pending; no benchmark claim |
 
+## Alpha 7 DH 3.4.0 startup check
+
+On 2026-12-04, Vault Hunters Third Edition - Remastered 4.0.1.1's duplicated
+CurseForge instance rejected alpha 6 because the installed DH 3.4.0 was outside
+its exact 3.3.3 dependency range. Inspection of the official DH 3.4.0 JAR also
+confirmed that `GlDhMetaRenderer_forge.runRenderPassSetup` now takes
+`DhApiRenderParam`, replacing the internal `RenderParams` type used in 3.3.3.
+
+Alpha 7 accepts both explicit versions and selects the matching handler before
+Mixin prepares it. A Gradle build passed the existing regressions, dependency
+metadata checks for both versions, and a new bytecode contract check for renderer,
+accessor, shadow/fade and framebuffer-clear injection targets in both official
+JARs. The 3.4.0 input matched the publisher's SHA-512 and is locked by SHA-256.
+
+The built alpha 7 JAR replaced alpha 6 in the duplicate, retaining a backup and
+disabled old JAR. A normal CurseForge launch reached the main menu with 181 mods,
+Forge 40.3.11, Minecraft 1.18.2, Embeddium 0.3.18 and DH 3.4.0. The log confirmed
+DH client initialization; no targeted missing-class/method, mixin application,
+injection or mod-loading exception was found. The launcher used its Java 25 runtime;
+the backport remains compiled against Java 17. The active shader selection was
+the user's Complementary Unbound r5.10 derivative; main-menu startup does not
+exercise its world rendering.
+
+DH 3.4.0 world rendering, new block models, water, shader toggles, Vaults,
+multiplayer and sustained play remain unverified. DH 3.3.3 was checked statically
+in this update, without repeating the earlier gameplay matrix. Do not treat
+startup success as full shader compatibility. Future DH versions remain excluded.
+
 ## Alpha 6 selection-outline check
 
 On 2026-10-25, a copied Vault Hunters Paradise instance reproduced the reported

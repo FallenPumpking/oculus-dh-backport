@@ -1,6 +1,18 @@
 # Changelog
 
-## 1.8.1-dh3.3.3-backport.6-alpha — candidate
+## 1.8.1-dh3.4.0-backport.7-alpha — candidate
+
+- Accept DH 3.4.0 alongside DH 3.3.3, fixing Forge's dependency rejection after
+  updating the Vault Hunters Remastered instance.
+- Select a separate render-pass mixin for DH 3.4's public `DhApiRenderParam`
+  argument. DH 3.3.3 retains its internal `RenderParams` handler. Removing the
+  version restriction alone would leave the old mixin targeting a missing type.
+- Lock the official DH 3.4.0 test dependency by checksum. Check mixin signatures
+  and framebuffer-clear call sites in both supported DH JARs, and validate every
+  dependency fixture instead of silently overwriting duplicate mod IDs.
+- Unsupported future DH versions remain excluded pending compatibility checks.
+
+## 1.8.1-dh3.3.3-backport.6-alpha — 2026-10-26
 
 - Isolate the vanilla block-selection outline from global shader-color state
   left by earlier batched render layers. Save the incoming color, use neutral
