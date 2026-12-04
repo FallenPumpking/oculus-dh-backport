@@ -14,10 +14,17 @@ import java.util.Set;
  */
 public class IrisDHCompatMixinPlugin implements IMixinConfigPlugin {
 	public static boolean isDistantHorizonsLoaded;
+	private boolean usesApiRenderParam;
 
 	@Override
 	public void onLoad(String mixinPackage) {
 		isDistantHorizonsLoaded = FMLLoader.getLoadingModList().getModFileById("distanthorizons") != null;
+		if (isDistantHorizonsLoaded) {
+			var dh = FMLLoader.getLoadingModList().getModFileById("distanthorizons");
+			usesApiRenderParam = dh.getMods().stream().anyMatch(mod ->
+				"distanthorizons".equals(mod.getModId()) && mod.getVersion().compareTo(
+					new org.apache.maven.artifact.versioning.DefaultArtifactVersion("3.4.0")) >= 0);
+		}
 	}
 
 	@Override
@@ -27,6 +34,14 @@ public class IrisDHCompatMixinPlugin implements IMixinConfigPlugin {
 
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+		// DH 3.4 replaced the internal RenderParams argument with DhApiRenderParam.
+		// Do not prepare the legacy mixin when its internal parameter class is absent.
+		if (mixinClassName.endsWith(".MixinDHRenderPassState")) {
+			return isDistantHorizonsLoaded && !usesApiRenderParam;
+		}
+		if (mixinClassName.endsWith(".MixinDHRenderPassStateApi")) {
+			return isDistantHorizonsLoaded && usesApiRenderParam;
+		}
 		return isDistantHorizonsLoaded;
 	}
 
