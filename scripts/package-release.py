@@ -44,7 +44,7 @@ instructions = f'''Oculus DH Backport {version} — alpha tester bundle
 Install only {jar.name} into your copied instance's mods directory.
 Remove/disable the existing Oculus JAR. Never install the source ZIP as a mod.
 Requires Minecraft 1.18.2, Forge 40.3.11 and Embeddium 0.3.18.
-For the advertised shader setup install Distant Horizons 3.3.3 separately.
+For the advertised shader setup install Distant Horizons 3.3.3 or 3.4.x separately.
 Obtain shaders separately. Tested Complementary Unbound r5.9.3 with
 EuphoriaPatcher 1.10.5-r5.9.3; matching Euphoria Patcher can remain enabled.
 Complementary Reimagined r5.3 was tested previously. Disable Far Sight for testing.
@@ -52,6 +52,8 @@ Alpha 5 corrects terrain lighting and ACT shader compilation. Screen-space
 lighting, ACT at four chunks, and combined mode were tested with DH.
 Alpha 6 isolates selection-outline color state, fixing the first-person
 rainbow outline in the tested Botania/Complementary/Euphoria combination.
+Alpha 7 adds DH 3.4.0's changed render-pass hook while retaining DH 3.3.3 support.
+Alpha 8 accepts DH 3.4 patch updates. See docs/TESTING.md for test results.
 Larger ACT grids and modded light sources remain unverified;
 ACT lighting does not extend across the full DH view distance.
 Do not combine with OptiFine, Iris, or another Oculus JAR.
