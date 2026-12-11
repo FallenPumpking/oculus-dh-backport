@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.1-dh3.4.1-backport.8-alpha — candidate
+
+- Allow DH 3.4 patch releases without a new Oculus build for each update.
+  Keep DH 3.3.3 available and exclude DH 3.5.
+- Check the official DH 3.4.1 JAR against the existing 3.4 renderer hooks
+  and verify Forge's dependency range against all three locked JARs.
+
 ## 1.8.1-dh3.4.0-backport.7-alpha — candidate
 
 - Accept DH 3.4.0 alongside DH 3.3.3, fixing Forge's dependency rejection after

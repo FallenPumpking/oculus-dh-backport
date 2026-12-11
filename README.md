@@ -20,7 +20,7 @@ than to upstream maintainers.
 | Minecraft | 1.18.2 |
 | Loader | Forge 40.3.11 |
 | Renderer | Embeddium 0.3.18 for 1.18.2 |
-| Distant Horizons | 3.3.3; alpha 7 adds 3.4.0 for 1.18.2 (see testing limits below) |
+| Distant Horizons | 3.3.3 or 3.4.x (alpha 8) for 1.18.2 |
 | Shader (alpha 5) | Complementary Unbound r5.9.3 + Euphoria Patches 1.10.5 |
 | Patcher (optional) | EuphoriaPatcher 1.10.5-r5.9.3 for Forge |
 | Previously tested shader | Complementary Reimagined r5.3 |
@@ -64,8 +64,10 @@ The inherited `1.8.1` version prefix does not promise Oculus 1.8.1 feature parit
   ranges and mixin target contracts in both official JARs. See the testing guide
   for the current runtime acceptance record; prior shader tests used DH 3.3.3.
 
-Only DH 3.3.3 and 3.4.0 are currently accepted. The integration also uses internal
-renderer hooks, so a newer DH API version alone does not establish compatibility.
+Alpha 8 allows DH 3.4 patch updates through Forge's dependency check. Automated
+checks cover the released 3.4.0 and 3.4.1 JARs. Later patches can still change
+internal renderer hooks and need their own gameplay testing. DH 3.5 starts a
+new compatibility series and is excluded.
 
 Multiplayer, Vault runs, long sessions, broader reload scenarios and resize remain on the
 [acceptance checklist](docs/TESTING.md). Optional entity sorting is disabled;

@@ -61,12 +61,15 @@ public final class DependencyMetadataCheck {
                     }
                 }
                 if ("distanthorizons".equals(id)) {
-                    if (!actual.containsAll(Set.of("3.3.3", "3.4.0"))) {
-                        throw new AssertionError("Both supported DH fixtures must be checked");
+                    if (!actual.containsAll(Set.of("3.3.3", "3.4.0", "3.4.1"))) {
+                        throw new AssertionError("All supported DH fixtures must be checked");
                     }
-                    for (String unsupported : List.of("3.3.2", "3.4.1", "3.5.0", "4.0.0")) {
+                    if (!range.containsVersion(new DefaultArtifactVersion("3.4.2"))) {
+                        throw new AssertionError("A DH 3.4 patch must pass the Forge version gate");
+                    }
+                    for (String unsupported : List.of("3.3.2", "3.4.0-alpha", "3.5.0-alpha", "3.5.0-beta", "3.5.0", "4.0.0")) {
                         if (range.containsVersion(new DefaultArtifactVersion(unsupported))) {
-                            throw new AssertionError("Unexpectedly accepts untested DH " + unsupported);
+                            throw new AssertionError("Unexpectedly accepts DH outside the supported range: " + unsupported);
                         }
                     }
                 }

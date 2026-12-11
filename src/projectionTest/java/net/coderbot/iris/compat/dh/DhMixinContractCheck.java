@@ -7,7 +7,7 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
-/** Check injection targets directly in both real DH jars without loading Minecraft. */
+/** Check injection targets directly in the supported DH jars without loading Minecraft. */
 public final class DhMixinContractCheck {
     private static ClassNode read(JarFile jar, String name) throws Exception {
         var entry = jar.getJarEntry(name + ".class");
@@ -32,7 +32,7 @@ public final class DhMixinContractCheck {
     }
 
     public static void main(String[] args) throws Exception {
-        for (String version : new String[]{"3.3.3", "3.4.0"}) {
+        for (String version : new String[]{"3.3.3", "3.4.0", "3.4.1"}) {
             try (var jar = new JarFile(Path.of(args[0], "deps", "DistantHorizons-" + version
                     + "-1.18.2-fabric-forge.jar").toFile())) {
                 String param = version.equals("3.3.3") ? "com/seibel/distanthorizons/core/render/RenderParams"

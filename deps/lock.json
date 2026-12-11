@@ -13,5 +13,10 @@
     "name": "DistantHorizons-3.4.0-1.18.2-fabric-forge.jar",
     "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/2uFmiqTu/DistantHorizons-3.4.0-1.18.2-fabric-forge.jar",
     "sha256": "45997ddafcbe05cb5f58c1b17662aba1ea41d3a41ad70f341b588bb75f53b187"
+  },
+  {
+    "name": "DistantHorizons-3.4.1-1.18.2-fabric-forge.jar",
+    "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/BudkcMpA/DistantHorizons-3.4.1-1.18.2-fabric-forge.jar",
+    "sha256": "0b08c8ca4d6af14e76cdf9c120d70bf0655ad69c67ab1a2edf56871c08383a0a"
   }
 ]

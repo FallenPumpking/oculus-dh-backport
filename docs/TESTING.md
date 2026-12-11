@@ -29,6 +29,19 @@ Prefer before/after screenshots at the same camera position and settings.
 | At least one hour of normal gameplay | Pending |
 | Compare frame times, memory and chunk-generation load | Pending; no benchmark claim |
 
+## Alpha 8 DH 3.4 patch compatibility
+
+Forge blocked the Remastered duplicate after DH updated to 3.4.1. Alpha 8
+retains DH 3.3.3 and accepts DH versions from 3.4.0 up to the DH 3.5 alpha
+boundary. The checked DH 3.4.1 JAR matches the publisher's checksum and
+retains the hook signatures used by the existing 3.4 handler.
+
+The build checks the packaged Forge dependency range and the renderer mixin
+targets against DH 3.3.3, 3.4.0 and 3.4.1. A simulated 3.4.2 must pass
+the Forge range, while 3.5 alpha, beta and release versions must fail it.
+The simulated check establishes version matching only. Launch and in-world
+shader tests with the alpha 8 JAR are pending maintainer testing.
+
 ## Alpha 7 DH 3.4.0 startup check
 
 On 2026-12-04, Vault Hunters Third Edition - Remastered 4.0.1.1's duplicated
